@@ -21,15 +21,19 @@ them
 Run the JS exercises like this.
 
 ```
-npm run setup:js -- <exercise-name> # Download & start tests
+npm run setup -- <exercise-name> # Download & start tests
+
+# Solve problem...
+
+npm run validate # Validate (all JS code)
+npm run commit # Commit
+npm run submit -- exercise-name> # Submit to Github and Exercism
 ```
 
 Wrapping up:
 
 ```
-npm run validate # Validate all JS code
-npm run commit # Commit
-npm run submit -- <track> <exercise-name> # Submit to Github and Exercism
+
 ```
 
 ## License
