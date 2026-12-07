@@ -27,9 +27,11 @@ export const addSecretIngredient = (friendsList, myList) => {
 export const scaleRecipe = (recipe, scale) => {
   const multiplier = scale / 2;
 
-  const result = Object.fromEntries(
-    Object.entries(recipe).map(([key, value]) => [key, value * multiplier]),
-  );
+  const result = {};
+
+  for (const key in recipe) {
+    result[key] = recipe[key] * multiplier;
+  }
 
   return result;
 };
