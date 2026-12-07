@@ -20,25 +20,24 @@ function run(command, args, options = {}) {
 }
 
 try {
-  const downloadCode = await run('exercism', [
-    'download',
-    '--track=javascript',
-    `--exercise=${exercise}`,
-  ]);
+  // const downloadCode = await run('exercism', [
+  //   'download',
+  //   '--track=javascript',
+  //   `--exercise=${exercise}`,
+  // ]);
 
-  process.exitCode =
-    downloadCode === 0
-      ? await run(
-          'npx',
-          ['jest', `javascript/${exercise}/${exercise}.spec.js`, '--watch'],
-          {
-            env: {
-              ...process.env,
-              NODE_OPTIONS: '--experimental-vm-modules',
-            },
-          },
-        )
-      : downloadCode;
+  // process.exitCode =
+  //   downloadCode === 0
+  await run(
+    'npx',
+    ['jest', `javascript/${exercise}/${exercise}.spec.js`, '--watch'],
+    {
+      env: {
+        ...process.env,
+        NODE_OPTIONS: '--experimental-vm-modules',
+      },
+    },
+  );
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
