@@ -20,14 +20,13 @@ function run(command, args, options = {}) {
 }
 
 try {
-  // const downloadCode = await run('exercism', [
-  //   'download',
-  //   '--track=javascript',
-  //   `--exercise=${exercise}`,
-  // ]);
+  const downloadCode = await run('exercism', [
+    'download',
+    '--track=javascript',
+    `--exercise=${exercise}`,
+  ]);
 
-  // process.exitCode =
-  //   downloadCode === 0
+  process.exitCode = downloadCode === 0;
   await run(
     'npx',
     ['jest', `javascript/${exercise}/${exercise}.spec.js`, '--watch'],
