@@ -3,7 +3,7 @@ export function twoSum(array1, array2) {
 }
 
 export function luckyNumber(value) {
-  const numberLetters = String(value).split('');
+  const numberLetters = [...String(value)];
   let numberReversed = '';
 
   for (let i = numberLetters.length - 1; i >= 0; i--) {
@@ -14,13 +14,9 @@ export function luckyNumber(value) {
 }
 
 export function errorMessage(input) {
-  let result = '';
-
-  if (!Boolean(input)) {
-    result = 'Required field';
-  } else if (Number.isNaN(Number(input)) || input === '0') {
-    result = 'Must be a number besides 0';
+  if (!input) {
+    return 'Required field';
   }
 
-  return result;
+  return Number(input) ? '' : 'Must be a number besides 0';
 }
